@@ -1,0 +1,19 @@
+{
+  "permissions": {
+    "allow": [
+      "PowerShell(Get-ChildItem D:\\\\fitbot\\\\node_modules | Where-Object { $_.Name -in @\\('@supabase', 'recharts', 'lucide-react'\\) } | Select-Object Name)",
+      "PowerShell(Get-ChildItem -Recurse D:\\\\fitbot\\\\src | Where-Object { -not $_.PSIsContainer } | Select-Object FullName | Sort-Object FullName)",
+      "PowerShell(Get-ChildItem -Recurse D:\\\\fitbot\\\\src -File | ForEach-Object { $_.FullName.Replace\\('D:\\\\fitbot\\\\', ''\\) })",
+      "PowerShell(Compare-Object *)",
+      "PowerShell($mainLib = Get-ChildItem \"D:\\\\fitbot\\\\node_modules\\\\postcss\\\\lib\\\\\" -Name | Sort-Object; $nextLib = Get-ChildItem \"D:\\\\fitbot\\\\node_modules\\\\next\\\\node_modules\\\\postcss\\\\lib\\\\\" -Name | Sort-Object; $mainLib | Where-Object { $nextLib -notcontains $_ })",
+      "PowerShell(Copy-Item *)",
+      "PowerShell(npm run *)",
+      "PowerShell(Get-ChildItem -Recurse D:\\\\fitbot\\\\src -File | ForEach-Object { $_.FullName.Replace\\('D:\\\\fitbot\\\\', ''\\) } | Sort-Object)",
+      "PowerShell(Get-ChildItem D:\\\\fitbot -File | Where-Object { $_.Extension -in '.json','.ts','.sql','.md','.mjs','.example' } | Select-Object Name)",
+      "PowerShell(Get-ChildItem D:\\\\fitbot | Where-Object { -not $_.PSIsContainer } | Select-Object Name)",
+      "Bash(npm install *)",
+      "Bash(npx tsc *)",
+      "Bash(npm run *)"
+    ]
+  }
+}

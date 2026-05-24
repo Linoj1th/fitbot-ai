@@ -13,8 +13,7 @@ create table if not exists public.profiles (
   current_weight numeric(5,1),
   goal_weight numeric(5,1),
   activity_level text check (activity_level in ('sedentary', 'light', 'moderate', 'active', 'very_active')) default 'sedentary',
-  weekly_target numeric(3,2) default 0.5,
-  daily_calorie_target integer default 2000,
+  weekly_goal numeric(3,2) default 0.5,
   created_at timestamptz default now(),
   updated_at timestamptz default now()
 );
@@ -64,6 +63,23 @@ create table if not exists public.chat_messages (
 );
 
 -- =============================================
+-- GRANT TABLE ACCESS
+-- GRANT and RLS are two separate layers in PostgreSQL.
+-- GRANT must pass first; then RLS filters which rows.
+-- Without GRANT the role gets "permission denied" before RLS runs.
+-- =============================================
+
+grant usage on schema public to anon, authenticated;
+
+grant select, insert, update, delete on public.profiles        to authenticated;
+grant select, insert, update, delete on public.food_logs       to authenticated;
+grant select, insert, update, delete on public.exercise_logs   to authenticated;
+grant select, insert, update, delete on public.weight_logs     to authenticated;
+grant select, insert, update, delete on public.chat_messages   to authenticated;
+
+grant select on public.profiles to anon;
+
+-- =============================================
 -- ROW LEVEL SECURITY
 -- =============================================
 
@@ -84,7 +100,8 @@ create policy "Users can insert own profile"
 
 create policy "Users can update own profile"
   on public.profiles for update
-  using (auth.uid() = id);
+  using (auth.uid() = id)
+  with check (auth.uid() = id);
 
 -- Food logs policies
 create policy "Users can view own food logs"

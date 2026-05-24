@@ -7,8 +7,9 @@ export interface Profile {
   current_weight: number | null
   goal_weight: number | null
   activity_level: 'sedentary' | 'light' | 'moderate' | 'active' | 'very_active'
-  weekly_target: number
-  daily_calorie_target: number
+  weekly_goal: number
+  daily_calorie_target?: number
+  protein_target?: number
   created_at: string
   updated_at: string
 }
@@ -58,6 +59,10 @@ export interface FoodItem {
   calories_per_serving: number
   serving_size: string
   aliases: string[]
+  protein_g?: number
+  carbs_g?: number
+  fat_g?: number
+  fiber_g?: number
 }
 
 export interface ExerciseItem {
